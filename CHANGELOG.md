@@ -861,9 +861,37 @@ and in the sitemap straight away. The `/insights` list and homepage feed
 refresh within about an hour, or at once on the next deploy or the next
 publish from the studio. Only studio actions clear the site's cache.
 
+### 2027 National Budget article (16 December 2026)
+
+"Zimbabwe 2027 National Budget: Tax and Business Advisory"
+(`zimbabwe-2027-national-budget-tax-business-advisory`, Advisory, dated
+13 December 2026) was supplied as a finished client advisory note. The site
+has 22 insights. It is the follow-up promised by "The national budget is
+coming", and is filed under *Advisory* like that one.
+
+**It is served from the repo, not the database, for now.** The MongoDB URI
+was unavailable, so `lib/static-insights.js` reads the seed file directly
+and `lib/insights.js` merges it into every public read: the article page,
+the `/insights` list, the homepage feed, related reading and the sitemap.
+It does not appear in the studio. Once the URI is found, import it with
+`npm run cms -- import content/insights-budget-2027.mjs --status published`.
+A database post with the same slug takes precedence, so the import takes
+over without a duplicate. Then remove the entry from `lib/static-insights.js`
+so studio edits are the only source.
+
+- The wording is kept. The legislative status note opens the article as a
+  callout, each "Implication" paragraph is a callout under its section, and
+  the note's own "confirm" and "not verified" caveats are verify blocks.
+- One garbled sentence was corrected: the tax-free bonus threshold now reads
+  "increases from ZiG 34,000 to ZiG 44,200 or US$1,300".
+- The worked figures (corporate tax saving, PAYE on US$500, IMTT saving) were
+  re-checked and are correct.
+- The US$500,000 deemed VAT charge is kept as supplied. The note itself flags
+  it as unconfirmed, and it should be updated once the Act is gazetted.
+
 After the first deploy, delete the seed files in `content/` (batch 1,
-batch 2, company registration, rental income) and the `cms:migrate` and
-`cms:seed-batch-2` scripts.
+batch 2, company registration, rental income, 2027 budget) and the
+`cms:migrate` and `cms:seed-batch-2` scripts.
 
 ---
 
